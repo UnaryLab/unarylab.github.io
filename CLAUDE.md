@@ -14,7 +14,7 @@ Static personal/lab website for Unary Lab, hosted on GitHub Pages at `https://un
 python3 -m http.server 8000   # then open http://localhost:8000
 ```
 
-After adding files under `file/` (papers, headshots, software thumbnails, photos, pet images), run `python3 scripts/generate_manifests.py` so a local preview resolves the new assets. CI runs the same script on deploy, so committing the manifests is optional but harmless.
+After adding files under `file/` (papers, headshots, software thumbnails, photos, pet images), run `python3 scripts/generate_manifests.py` so a local preview resolves the new assets. CI runs the same script on deploy, so committing the manifests is optional but harmless. For new images, run `python3 scripts/resize_images.py` first (see Conventions).
 
 Locally, HTML references assets as `style.css?v=1` / `utils.js?v=1`. CI rewrites these `?v=` values to the commit short-SHA on deploy (see below), so do **not** hand-edit them to a real SHA; leave them as-is.
 
@@ -56,3 +56,4 @@ On push to `main` (or manual `workflow_dispatch`), the workflow: (1) runs `scrip
 - `.nojekyll` is present, so GitHub Pages serves files as-is (no Jekyll processing).
 - `.claude/` is gitignored; this `CLAUDE.md` at the repo root is tracked.
 - Dates everywhere use `M/D/YYYY` input format (e.g. `3/27/2026`); 2-digit years are still parsed as 20YY.
+- Images under `file/photo/`, `file/pet/`, and `file/headshot/` must be at most 1600 px on the long side with metadata removed (phone photos carry GPS tags) before they are committed. Run `python3 scripts/resize_images.py` (needs Pillow; local only, not in CI) after adding images; it rewrites oversized or GPS-tagged files in place and leaves the rest untouched. Do not commit HEIC files: convert them to JPG, because Chrome and Firefox do not display HEIC.

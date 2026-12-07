@@ -11,6 +11,8 @@ python3 -m http.server 8000      # open http://localhost:8000
 
 After adding files under `file/`, run `python3 scripts/generate_manifests.py` so the local preview can find them. The deploy regenerates the manifest automatically, so this step is only for local preview.
 
+After adding images under `file/photo/`, `file/pet/`, or `file/headshot/`, run `python3 scripts/resize_images.py` (needs Pillow) before committing. It shrinks images to at most 1600 px on the long side and removes metadata such as GPS tags, in place. Convert HEIC files to JPG first; most browsers cannot display HEIC.
+
 ---
 
 ## Adding Content
