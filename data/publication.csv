@@ -1,6 +1,6 @@
 ﻿Title,Author,Selected,Tier,Venue,Date,Paper/Slide/Poster,Video,Code,Award1,Award2,Award3,Software,Description,Metric
 FLINT: Diffusion Language Model Serving with Dynamic Scheduling,"Youpeng Zhao, Meiling Wang, Depeng Zhu, Prabhu Vellaisamy, Yuzhang Shang, Di Wu, Jun Wang",yes,,Under submission,12/6/2026,,,,,,,,,
-PoEM: Parity-of-Expert for MoE Load Balancing,"Zhewen Pan, Di Wu, Joshua San Miguel",yes,,Under submission,12/6/2026,,,,,,,,,
+PoEM: Parity-of-Experts for Memory-Efficient MoE Load Balancing,"Zhewen Pan, Di Wu, Joshua San Miguel",yes,,Under submission,12/6/2026,,,,,,,,,
 The Load-As-You-Spike Neuromorphic Architecture,"Yang Yu, Di Wu",yes,,Under submission,12/6/2026,,,,,,,,,
 From Entropy Source to Stochastic Bit-Stream: Low-Cost Converters for True-Random Stochastic Computing,"Mehran Moghadam, Abu Masum, M. Hassan Najafi, Sercan Aygun, Di Wu",,,arXiv preprint,11/25/2026,https://arxiv.org/abs/2611.33686,,,,,,,,
 CAFEML: Contention-Aware Flexible Execution for Machine Learning Workloads,"Marco Kurzynski, Shaizeen Aga, Di Wu",yes,,arXiv preprint,11/19/2026,https://arxiv.org/abs/2611.26840,,,,,,,,
