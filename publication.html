@@ -53,10 +53,60 @@ document.addEventListener('DOMContentLoaded', async () => {
       ['1','true','yes'].includes((p.selected || '').toLowerCase().trim())
     );
 
-    setupTabs(document.getElementById('pub-root'), [
-      { id: 'selected', label: 'Selected Publications', html: () => renderGrouped(selectedPubs) },
-      { id: 'full',     label: 'Full Publications',     html: () => renderGrouped(allPubs) },
+    // Tag columns of the CSV; each one gets its own row of filter buttons (values are ';'-separated).
+    const FIELDS = ['domain', 'paradigm', 'layer', 'topic'];
+    const tagsOf = (p, f) => (p[f] || '').split(';').map(t => t.trim()).filter(Boolean);
+    // A general tag also covers its specific ones: 'AI' matches 'AI system', not 'AIX'.
+    const hasTag = (p, f, T) => tagsOf(p, f).some(t => t === T || t.startsWith(T + ' '));
+    // Each tab keeps its own filters: one chosen tag per field ('' = all) and a search text.
+    const chosen = { selected: {}, full: {} };
+    const query  = { selected: '', full: '' };  // matched as a case-insensitive substring
+    const tabPubs = { selected: selectedPubs, full: allPubs };
+    function renderList(id) {
+      const q = query[id].trim().toLowerCase();
+      return renderGrouped(tabPubs[id].filter(p =>
+        FIELDS.every(f => !chosen[id][f] || hasTag(p, f, chosen[id][f])) &&
+        (!q || [p.title, p.author, p.venue, ...FIELDS.map(f => p[f])].join(' ').toLowerCase().includes(q))));
+    }
+    function renderSelect(id, f) {
+      const pubs = tabPubs[id], cur = chosen[id][f] || '';
+      const counts = {};
+      pubs.forEach(p => tagsOf(p, f).forEach(t => { counts[t] = 0; }));
+      Object.keys(counts).forEach(T => { counts[T] = pubs.filter(p => hasTag(p, f, T)).length; });
+      // A specific tag that a general option already covers gets no option of its own.
+      const names = Object.keys(counts).filter(t => !Object.keys(counts).some(g => t.startsWith(g + ' ')));
+      if (!names.length) return '';
+      const label = f[0].toUpperCase() + f.slice(1);
+      const opt = (t, text) => `<option value="${esc(t)}"${cur === t ? ' selected' : ''}>${esc(text)}</option>`;
+      return `<select class="pub-select pub-f-${f}" data-tab-id="${id}" data-field="${f}" aria-label="Filter by ${f}">` +
+        opt('', `${label}: all (${pubs.length})`) +
+        names.sort((a, b) => counts[b] - counts[a] || a.localeCompare(b)).map(t => opt(t, `${t} (${counts[t]})`)).join('') +
+        `</select>`;
+    }
+    function renderTab(id) {
+      const search = `<input class="pub-search" type="search" data-tab-id="${id}" value="${esc(query[id])}"` +
+        ` placeholder="Search title, author, venue, tag" aria-label="Search publications">`;
+      return `<div class="pub-filter-row">${FIELDS.map(f => renderSelect(id, f)).join('')}${search}</div>` +
+        `<div class="pub-results">${renderList(id)}</div>`;
+    }
+
+    const root = document.getElementById('pub-root');
+    setupTabs(root, [
+      { id: 'selected', label: 'Selected Publications', html: () => renderTab('selected') },
+      { id: 'full',     label: 'Full Publications',     html: () => renderTab('full') },
     ], 'selected');
+    root.addEventListener('change', e => {
+      if (!e.target.matches('.pub-select')) return;
+      const id = e.target.dataset.tabId;
+      chosen[id][e.target.dataset.field] = e.target.value;
+      root.querySelector('.pub-results').innerHTML = renderList(id);
+    });
+    root.addEventListener('input', e => {
+      if (!e.target.matches('.pub-search')) return;
+      const id = e.target.dataset.tabId;
+      query[id] = e.target.value;
+      root.querySelector('.pub-results').innerHTML = renderList(id);  // list only, so the box keeps focus
+    });
   } catch (e) {
     document.getElementById('pub-root').innerHTML = placeholder('Could not load publications.');
     console.error(e);

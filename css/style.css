@@ -251,6 +251,45 @@ nav {
 .pub-tab:hover { color: #111; }
 .pub-tab.active { font-weight: 700; color: #111; border-bottom-color: #111; }
 
+.pub-filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+.pub-select {
+  box-sizing: border-box;
+  height: 24px;  /* WCAG 2.2 minimum target size */
+  padding: 0 6px;
+  border: 1px solid var(--fb, #ccc);
+  border-radius: 12px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--f, #555);
+  cursor: pointer;
+}
+.pub-search {
+  box-sizing: border-box;
+  height: 24px;
+  width: 220px;
+  max-width: 100%;
+  padding: 0 10px;
+  border: 1px solid #ccc;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 14px;
+  color: #111;
+}
+.pub-topic-tag {
+  display: inline-block;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  padding: 0 8px;
+  margin-left: 4px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--f, #555);
+  border-color: var(--fb, #ccc);
+  white-space: nowrap;
+  vertical-align: 1px;
+}
+
 /* ── Publications ────────────────────────────────────── */
 .pub-list { list-style: none; }
 

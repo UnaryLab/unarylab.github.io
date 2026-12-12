@@ -51,6 +51,7 @@ Edit directly. Fields: `name`, `phonetic`, `bio`, `email`, `scholar`, `github`, 
 | Software | name of software (must match `file/software/<name>.pdf`) |
 | Description | shown on Software page if Software field is set |
 | Metric | optional venue stat shown after the venue, e.g. `acceptance rate: 19.1%` or `impact factor: 6.6` |
+| Domain / Paradigm / Layer / Topic | optional tags, each column separated by `;` (e.g. `Unary; Neuromorphic`). Each column is one filter dropdown list on the Publication page: Domain is what the work is for (`AI`, `Quantum`), Paradigm is how it computes (`Unary`, `Photonics`), Layer is the stack level (`System`, `Architecture`, `Circuit`), Topic is everything else (`Linear`, `Memory`, `Simulation`). A new tag name makes a new option. A general option also shows the specific tags that start with its name plus a space: `AI` shows `AI review` papers, and `AI review` then gets no option of its own. |
 
 **Paper files** go in `file/publication/` named `<prefix>-paper.pdf`, `-slide.pdf`, `-slide.pptx`, `-poster.pdf` (uppercase extensions also accepted).
 

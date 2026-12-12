@@ -294,10 +294,14 @@ function renderPubItem(p) {
 
   const dateDisplay = formatNewsDate(p.date);
 
+  const topics = ['domain', 'paradigm', 'layer', 'topic'].map(f =>
+    (p[f] || '').split(';').map(t => t.trim()).filter(Boolean)
+      .map(t => ` <span class="pub-topic-tag pub-f-${f}">${esc(t)}</span>`).join('')).join('');
+
   return `
     <li class="pub-item">
       <div class="pub-info">
-        <div class="pub-title">${gem}${esc(p.title)}</div>
+        <div class="pub-title">${gem}${esc(p.title)}${topics}</div>
         <div class="pub-venue"><em>${esc(p.venue)}</em>${dateDisplay ? `, ${dateDisplay}` : ''}${p.metric ? ` <span class="pub-metric">[${esc(p.metric)}]</span>` : ''}</div>
         <div class="pub-authors">${esc(p.author)}</div>
         ${linkParts ? `<div class="pub-links">${linkParts}</div>` : ''}
